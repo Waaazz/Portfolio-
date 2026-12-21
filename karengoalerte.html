@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KarengoAlerte - Alerte au décrochage scolaire</title>
+  <style>
+    body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f4f6fb; color: #333; }
+    header { text-align: center; padding: 2rem; background: linear-gradient(135deg, #0f766e, #2563eb); color: white; }
+    header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    header p { font-size: 1.2rem; opacity: 0.9; }
+    main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    section { background: white; margin: 1.5rem 0; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    section h2 { color: #0f766e; margin-bottom: 1rem; }
+    ul { margin-left: 1.2rem; }
+    ul li { margin-bottom: 0.5rem; }
+    .btn { display: inline-block; margin-top: 1rem; padding: 0.8rem 1.5rem; border-radius: 8px; background: #0f766e; color: white; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    .btn:hover { opacity: 0.85; }
+    .btn-alt { background: #2563eb; }
+    footer { text-align: center; margin: 2rem 0; }
+    footer a { text-decoration: none; color: #0f766e; font-weight: bold; }
+    @media (max-width: 600px) { header h1 { font-size: 1.8rem; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>KarengoAlerte</h1>
+    <p>Carte prédictive du risque de décrochage scolaire au primaire pour les 45 provinces du Burkina Faso</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Description du projet</h2>
+      <p><b>KarengoAlerte</b> est la solution de l'équipe du même nom au <b>Data Challenge Burkina 2026</b> (édition Éducation, Défi 1). Elle cartographie et anticipe le risque de <b>décrochage scolaire au primaire</b> dans les 45 provinces, avec une prévision pour la rentrée 2025-2026, afin d'aider les décideurs à savoir où agir en priorité.</p>
+    </section>
+
+    <section>
+      <h2>Fonctionnalités</h2>
+      <ul>
+        <li>Carte interactive du risque par province</li>
+        <li>Classement des 45 provinces et fiche décideur « où agir en priorité »</li>
+        <li>Simulateur « et si… » pour tester l&#x27;effet d&#x27;une politique</li>
+        <li>Score expliqué : contribution de chaque facteur (SHAP)</li>
+        <li>Section méthode transparente et reproductible</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Technologies utilisées</h2>
+      <ul>
+        <li><b>Données :</b> DGESS/MEBAPLN, INSD, EDS 2021, OCHA (Data Pack du challenge)</li>
+        <li><b>Modélisation :</b> Python, pandas, régression logistique, gradient boosting, SHAP (AUC test 2025 ≈ 0,80)</li>
+        <li><b>Application :</b> HTML, CSS, JavaScript (carte et simulateur interactifs)</li>
+        <li><b>Hébergement :</b> Netlify</li>
+      </ul>
+    </section>
+
+    <section style="text-align: center;">
+      <h2>Voir le projet</h2>
+      <a href="https://karengoalerte.netlify.app/" target="_blank" class="btn">Voir l'application</a>
+      <a href="index.html#contact" class="btn btn-alt">Me contacter</a>
+    </section>
+  </main>
+
+  <footer>
+    <a href="index.html">Retour au portfolio</a>
+  </footer>
+
+</body>
+</html>
