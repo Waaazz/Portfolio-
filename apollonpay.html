@@ -21,6 +21,7 @@
     footer a { text-decoration: none; color: #3a8015; font-weight: bold; }
     @media (max-width: 600px) { header h1 { font-size: 1.8rem; } }
   </style>
+  <link rel="stylesheet" href="assets/css/preview.css">
 </head>
 <body>
 
@@ -30,6 +31,18 @@
   </header>
 
   <main>
+    <section class="pv-gallery">
+      <h2>Aperçu</h2>
+      <div class="pv-gallery__grid">
+        <div class="frame-browser">
+          <div class="frame-browser__bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="frame-browser__url">project-wexlx.vercel.app</span></div>
+          <div class="frame-browser__view"><img src="assets/images/previews/apollonpay-desktop.webp" alt="Capture ordinateur du projet" loading="lazy"></div>
+        </div>
+        <div class="frame-phone"><img src="assets/images/previews/apollonpay-mobile.webp" alt="Capture mobile du projet" loading="lazy"></div>
+      </div>
+      <p class="pv-gallery__note">Captures de la page d&#x27;accueil, version ordinateur et mobile.</p>
+    </section>
+
     <section>
       <h2>Description du projet</h2>
       <p><b>ApollonPay</b> est une plateforme de <b>dépôt et retrait</b> pour les paris sportifs au Burkina Faso, pensée pour le mobile et installable comme une application (PWA).</p>

@@ -160,13 +160,8 @@ function showProjects(projects) {
 
 }
 
-fetchData().then(data => {
-    showSkills(data);
-});
-
-fetchData("projects").then(data => {
-    showProjects(data);
-});
+// Les compétences et les projets sont écrits directement dans index.html
+// (l'ancien chargement depuis skills.json / projects.json écrasait ce contenu).
 
 // <!-- tilt js effect starts -->
 VanillaTilt.init(document.querySelectorAll(".tilt"), {
@@ -257,13 +252,7 @@ srtop.reveal('.contact .container .form-group', { delay: 400 });
 
 
 // Loader
-function loader() {
-  document.querySelector(".loader-container").classList.add("fade-out");
-}
-function fadeOut() {
-  setInterval(loader, 1500);
-}
-window.onload = fadeOut;
+// (pas de préchargeur dans la page : l'ancien code levait une erreur toutes les 1,5 s)
 
 // Menu toggle (mobile)
 let menu = document.querySelector("#menu");
@@ -279,3 +268,199 @@ window.onscroll = () => {
   navbar.classList.remove("nav-toggle");
 };
 
+
+
+/* =====================================================================
+   Compétences & Projets v2
+   ===================================================================== */
+(function () {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // --- apparition au scroll (une seule fois, avec léger décalage) ---
+    let io = null;
+    if (!reduce && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("js-reveal");
+        io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                e.target.classList.add("is-in");
+                io.unobserve(e.target);
+            });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }
+    function observe(list) {
+        if (!io) return;
+        list.forEach((el, i) => {
+            el.style.transitionDelay = (i % 3) * 0.1 + "s";
+            io.observe(el);
+        });
+    }
+    observe(document.querySelectorAll(".skill-panel"));
+
+    // --- filtres + "voir tous les projets" ---
+    const grid = document.getElementById("projectGrid");
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll(".pcard"));
+    const buttons = document.querySelectorAll(".filter-btn");
+    const moreWrap = document.querySelector(".project-more");
+    const moreBtn = document.getElementById("projectMore");
+    const LIMIT = 6;
+    let filter = "all";
+    let expanded = false;
+
+    function render() {
+        const matching = cards.filter((c) => filter === "all" || c.dataset.cat.split(" ").includes(filter));
+        const limit = expanded ? Infinity : LIMIT;
+        const shown = [];
+        cards.forEach((c) => c.classList.add("is-hidden"));
+        matching.forEach((c, i) => {
+            if (i < limit) { c.classList.remove("is-hidden"); shown.push(c); }
+        });
+        // rejoue l'animation d'apparition sur les cartes visibles
+        if (io) {
+            shown.forEach((c) => c.classList.remove("is-in"));
+            requestAnimationFrame(() => observe(shown));
+        }
+        moreWrap.classList.toggle("is-hidden", matching.length <= LIMIT);
+        moreBtn.classList.toggle("is-open", expanded);
+        moreBtn.firstChild.textContent = expanded ? "Voir moins " : "Voir tous les projets (" + matching.length + ") ";
+    }
+
+    buttons.forEach((b) => b.addEventListener("click", () => {
+        buttons.forEach((x) => x.classList.toggle("active", x === b));
+        filter = b.dataset.filter;
+        expanded = false;
+        render();
+    }));
+
+    moreBtn.addEventListener("click", () => {
+        expanded = !expanded;
+        render();
+        if (!expanded) grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    render();
+})();
+
+/* =====================================================================
+   Aperçus de projets : défilement des captures + fenêtre d'aperçu rapide
+   ===================================================================== */
+(function () {
+    const cards = Array.from(document.querySelectorAll(".pcard.has-preview"));
+    if (!cards.length) return;
+
+    // --- capture longue : calcule la distance de défilement au survol ---
+    function setShift(screen) {
+        const img = screen.querySelector("img");
+        const shift = Math.min(0, screen.clientHeight - img.offsetHeight);
+        screen.style.setProperty("--shift", shift + "px");
+    }
+    document.querySelectorAll(".mock-laptop__screen.is-tall").forEach((screen) => {
+        const img = screen.querySelector("img");
+        if (img.complete) setShift(screen); else img.addEventListener("load", () => setShift(screen));
+        screen.closest(".pcard").addEventListener("mouseenter", () => setShift(screen));
+    });
+
+    // --- fenêtre d'aperçu rapide ---
+    const esc = (t) => String(t).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    const qv = document.createElement("div");
+    qv.className = "qv";
+    qv.setAttribute("aria-hidden", "true");
+    qv.innerHTML = `
+      <div class="qv__backdrop" data-close></div>
+      <div class="qv__dialog" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+        <button type="button" class="qv__close" data-close aria-label="Fermer"><i class="fas fa-times"></i></button>
+        <div class="qv__stage">
+          <div class="qv__tabs" role="tablist">
+            <button type="button" class="qv__tab active" data-tab="desktop"><i class="fas fa-desktop"></i> Ordinateur</button>
+            <button type="button" class="qv__tab" data-tab="mobile"><i class="fas fa-mobile-alt"></i> Mobile</button>
+          </div>
+          <div class="qv__panel active" data-panel="desktop">
+            <div class="frame-browser">
+              <div class="frame-browser__bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="frame-browser__url" id="qvUrl"></span></div>
+              <div class="frame-browser__view"><img id="qvDesktop" alt=""></div>
+            </div>
+          </div>
+          <div class="qv__panel" data-panel="mobile">
+            <div class="frame-phone"><img id="qvMobile" alt=""></div>
+          </div>
+          <p class="qv__hint" id="qvHint"></p>
+        </div>
+        <div class="qv__info">
+          <span class="qv__label" id="qvLabel"></span>
+          <h3 id="qvTitle"></h3>
+          <span class="qv__year" id="qvYear"></span>
+          <p id="qvDesc"></p>
+          <div class="qv__tags" id="qvTags"></div>
+          <div class="qv__actions">
+            <a class="qv__btn qv__btn--primary" id="qvLive" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Voir le site en ligne</a>
+            <a class="qv__btn qv__btn--ghost" id="qvDetail"><i class="fas fa-info-circle"></i> Détails du projet</a>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(qv);
+    const $q = (id) => qv.querySelector("#" + id);
+    let lastFocus = null;
+
+    let deskHint = "";
+    function showTab(name) {
+        $q("qvHint").textContent = name === "mobile" ? "Page d'accueil sur téléphone" : deskHint;
+        qv.querySelectorAll(".qv__tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+        qv.querySelectorAll(".qv__panel").forEach((p) => p.classList.toggle("active", p.dataset.panel === name));
+    }
+
+    function open(card) {
+        const slug = card.dataset.preview;
+        const tall = card.hasAttribute("data-tall");
+        const live = card.dataset.live;
+        const cs = getComputedStyle(card);
+        const dialog = qv.querySelector(".qv__dialog");
+        dialog.style.setProperty("--c1", cs.getPropertyValue("--c1").trim());
+        dialog.style.setProperty("--c2", cs.getPropertyValue("--c2").trim());
+
+        $q("qvDesktop").src = `assets/images/previews/${slug}-${tall ? "full" : "desktop"}.webp`;
+        $q("qvDesktop").alt = "Capture ordinateur de " + card.querySelector("h3").textContent;
+        $q("qvMobile").src = `assets/images/previews/${slug}-mobile.webp`;
+        $q("qvMobile").alt = "Capture mobile de " + card.querySelector("h3").textContent;
+        $q("qvUrl").textContent = live.replace(/^https?:\/\//, "").replace(/\/$/, "");
+        deskHint = tall ? "Faites défiler la capture pour voir la page" : "Page d'accueil sur ordinateur";
+        $q("qvLabel").textContent = card.querySelector(".pcard__badge").textContent;
+        $q("qvTitle").textContent = card.querySelector("h3").textContent;
+        $q("qvYear").innerHTML = card.querySelector(".pcard__year").innerHTML;
+        $q("qvDesc").textContent = card.querySelector(".pcard__body p").textContent;
+        $q("qvTags").innerHTML = Array.from(card.querySelectorAll(".pcard__tags span")).map((t) => `<span>${esc(t.textContent)}</span>`).join("");
+        $q("qvLive").href = live;
+        $q("qvDetail").href = card.querySelector(".pcard__link").getAttribute("href");
+        qv.querySelector(".frame-browser__view").scrollTop = 0;
+        showTab("desktop");
+
+        lastFocus = document.activeElement;
+        qv.classList.add("is-open");
+        qv.setAttribute("aria-hidden", "false");
+        document.body.classList.add("qv-lock");
+        qv.querySelector(".qv__close").focus();
+    }
+
+    function close() {
+        qv.classList.remove("is-open");
+        qv.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("qv-lock");
+        if (lastFocus) lastFocus.focus();
+    }
+
+    cards.forEach((card) => {
+        card.querySelector("[data-quick]").addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            open(card);
+        });
+    });
+    qv.addEventListener("click", (e) => {
+        if (e.target.closest("[data-close]")) close();
+        const tab = e.target.closest(".qv__tab");
+        if (tab) showTab(tab.dataset.tab);
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && qv.classList.contains("is-open")) close();
+    });
+})();

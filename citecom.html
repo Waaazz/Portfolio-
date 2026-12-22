@@ -21,6 +21,7 @@
     footer a { text-decoration: none; color: #be123c; font-weight: bold; }
     @media (max-width: 600px) { header h1 { font-size: 1.8rem; } }
   </style>
+  <link rel="stylesheet" href="assets/css/preview.css">
 </head>
 <body>
 
@@ -30,6 +31,18 @@
   </header>
 
   <main>
+    <section class="pv-gallery">
+      <h2>Aperçu</h2>
+      <div class="pv-gallery__grid">
+        <div class="frame-browser">
+          <div class="frame-browser__bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="frame-browser__url">www.agencecitecom.com</span></div>
+          <div class="frame-browser__view"><img src="assets/images/previews/citecom-full.webp" alt="Capture ordinateur du projet" loading="lazy"></div>
+        </div>
+        <div class="frame-phone"><img src="assets/images/previews/citecom-mobile.webp" alt="Capture mobile du projet" loading="lazy"></div>
+      </div>
+      <p class="pv-gallery__note">Faites défiler la capture ordinateur pour parcourir la page.</p>
+    </section>
+
     <section>
       <h2>Description du projet</h2>
       <p>Site de <b>Citécom</b>, agence de communication et d'évènementiel créée en 2009 à Ouagadougou et spécialisée dans la <b>communication citoyenne</b> : conseil, production audiovisuelle, communication digitale, évènementiel et formation.</p>

@@ -21,6 +21,7 @@
     footer a { text-decoration: none; color: #b91c1c; font-weight: bold; }
     @media (max-width: 600px) { header h1 { font-size: 1.8rem; } }
   </style>
+  <link rel="stylesheet" href="assets/css/preview.css">
 </head>
 <body>
 
@@ -30,6 +31,18 @@
   </header>
 
   <main>
+    <section class="pv-gallery">
+      <h2>Aperçu</h2>
+      <div class="pv-gallery__grid">
+        <div class="frame-browser">
+          <div class="frame-browser__bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="frame-browser__url">apollonplusafrik.net</span></div>
+          <div class="frame-browser__view"><img src="assets/images/previews/apollonplusafrik-full.webp" alt="Capture ordinateur du projet" loading="lazy"></div>
+        </div>
+        <div class="frame-phone"><img src="assets/images/previews/apollonplusafrik-mobile.webp" alt="Capture mobile du projet" loading="lazy"></div>
+      </div>
+      <p class="pv-gallery__note">Faites défiler la capture ordinateur pour parcourir la page.</p>
+    </section>
+
     <section>
       <h2>Description du projet</h2>
       <p><b>ApollonPlusAfrik</b> est un portail dédié aux parieurs africains : <b>actualités sportives</b>, scores en direct, pronostics, comparatif des opérateurs de paris, bonus et guides pratiques, avec un assistant conversationnel <b>BetBot IA</b>.</p>
