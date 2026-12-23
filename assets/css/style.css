@@ -1783,3 +1783,45 @@ form .button-area {
 @media (prefers-reduced-motion: reduce) {
   .js-reveal .reveal { opacity: 1; transform: none; }
 }
+
+/* career section starts */
+.career { min-height: 0; background: #f5f7fc; padding: 6rem 2rem; }
+.career-list { max-width: 1000px; margin: 3rem auto 0; display: grid; gap: 2.4rem; }
+.job { display: flex; gap: 2rem; background: #fff; border-radius: 18px; padding: 2.6rem; box-shadow: 0 10px 30px rgba(20, 20, 60, 0.08); transition: opacity 0.6s ease, transform 0.6s ease; }
+.job__icon { flex: none; width: 5rem; height: 5rem; border-radius: 14px; display: grid; place-items: center; font-size: 2.1rem; color: #fff; background: linear-gradient(135deg, #6610f2, #0077ff); }
+.job__body { flex: 1; min-width: 0; }
+.job * { text-transform: none; }
+.job__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.8rem 2rem; }
+.job h3 { font-size: 2rem; color: #1f1f3a; line-height: 1.3; }
+.job__org { font-size: 1.5rem; font-weight: 600; color: #6610f2; margin-top: 0.3rem; }
+.job__date { font-size: 1.35rem; font-weight: 600; color: #555; white-space: nowrap; }
+.job ul { margin: 1.4rem 0 1.6rem; padding-left: 1.8rem; list-style: disc; }
+.job li { font-size: 1.5rem; line-height: 1.6; color: #444; margin-bottom: 0.5rem; text-transform: none; }
+.job li a { color: #0062d6; text-decoration: underline; }
+.job__tags { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.job__tags span { font-size: 1.2rem; font-weight: 600; color: #4a2fa8; background: #eeeafd; padding: 0.4rem 1rem; border-radius: 999px; }
+@media (max-width: 600px) {
+  .job { flex-direction: column; gap: 1.4rem; padding: 2rem; }
+}
+/* career section ends */
+
+/* certifications section starts */
+.certs { min-height: 0; background: #fff; padding: 6rem 2rem; }
+.certs-grid { max-width: 1200px; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 2.4rem; }
+.cert { background: #f5f7fc; border-radius: 18px; padding: 2.4rem; transition: opacity 0.6s ease, transform 0.6s ease; }
+.cert * { text-transform: none; }
+.cert h3 { font-size: 1.9rem; color: #1f1f3a; margin-bottom: 1.4rem; }
+.cert h3 i { color: #6610f2; margin-right: 0.6rem; }
+.cert ul { list-style: none; padding: 0; }
+.cert li { padding: 1rem 0; border-top: 1px solid #dfe3ee; line-height: 1.5; }
+.cert li strong { display: block; font-size: 1.5rem; font-weight: 600; color: #2b2b45; }
+.cert li span { font-size: 1.35rem; color: #5a5a6e; }
+/* certifications section ends */
+
+/* whatsapp button */
+.contact-whatsapp { text-align: center; margin: 2.4rem 0 1rem; }
+.contact-whatsapp * { text-transform: none; }
+.contact-whatsapp a { display: inline-flex; align-items: center; gap: 1rem; padding: 1.3rem 2.8rem; border-radius: 30px; background: #0b7a43; color: #fff; font-size: 1.7rem; font-weight: 700; transition: background 0.3s ease; }
+.contact-whatsapp a:hover { background: #075e34; }
+.contact-whatsapp a i { font-size: 2.2rem; }
+.contact-whatsapp p { margin-top: 1rem; font-size: 1.4rem; color: #4a4a5e; }
