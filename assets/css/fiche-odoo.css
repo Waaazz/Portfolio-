@@ -1,0 +1,18 @@
+/* Pages détail des projets Odoo */
+body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f4f6fb; color: #333; line-height: 1.6; }
+header { text-align: center; padding: 2rem 1rem; background: linear-gradient(135deg, #714b67, #a0527f); color: #fff; }
+header h1 { font-size: 2.3rem; margin: 0.5rem 0; }
+header p { font-size: 1.15rem; margin: 0.5rem 0; }
+main { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+section { background: #fff; margin: 1.5rem 0; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
+section h2 { color: #714b67; margin: 0 0 1rem; }
+ul { margin: 0; padding-left: 1.2rem; }
+li { margin-bottom: 0.5rem; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; counter-reset: step; }
+.steps li { counter-increment: step; margin: 0; padding: 1rem; border-radius: 10px; background: #f7f0f5; }
+.steps li::before { content: counter(step); display: block; font-size: 1.4rem; font-weight: 700; color: #714b67; }
+.center { text-align: center; }
+.btn { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 8px; background: #714b67; color: #fff; text-decoration: none; font-weight: bold; transition: background 0.3s; }
+.btn:hover { background: #573a50; }
+footer { text-align: center; margin: 2rem 0; }
+footer a { color: #714b67; text-decoration: none; font-weight: bold; }

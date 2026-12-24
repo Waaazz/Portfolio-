@@ -1687,6 +1687,7 @@ form .button-area {
 }
 .pcard--data { --c1: #0891b2; --c2: #14b8a6; }
 .pcard--perso { --c1: #f97316; --c2: #ec4899; }
+.pcard--odoo { --c1: #714b67; --c2: #b8598f; }
 .pcard.is-hidden { display: none; }
 .pcard:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(40, 20, 90, 0.18); }
 

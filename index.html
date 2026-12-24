@@ -313,19 +313,76 @@
 <section class="experience" id="experience">
 
   <h2 class="heading"><i class="fas fa-briefcase"></i> Mes <span>Projets</span></h2>
-  <p class="projects-sub">Une sélection de réalisations : missions freelance, data science et projets personnels.</p>
+  <p class="projects-sub">Une sélection de réalisations : modules Odoo, missions freelance, data science et projets personnels.</p>
 
   <div class="project-filters" role="tablist">
-    <button class="filter-btn active" data-filter="all">Tous <span>15</span></button>
+    <button class="filter-btn active" data-filter="all">Tous <span>19</span></button>
+    <button class="filter-btn" data-filter="odoo"><i class="fas fa-cubes"></i> Odoo <span>4</span></button>
     <button class="filter-btn" data-filter="freelance"><i class="fas fa-handshake"></i> Freelance <span>8</span></button>
     <button class="filter-btn" data-filter="data"><i class="fas fa-brain"></i> Data & IA <span>5</span></button>
     <button class="filter-btn" data-filter="perso"><i class="fas fa-lightbulb"></i> Projets personnels <span>3</span></button>
   </div>
 
   <div class="project-grid" id="projectGrid">
-    <article data-preview="karengoalerte" data-live="https://karengoalerte.netlify.app/" data-tall class="pcard has-preview pcard--data reveal" data-cat="data">
+    <article class="pcard pcard--odoo reveal" data-cat="odoo">
       <div class="pcard__cover">
         <span class="pcard__num">01</span>
+        <i class="fas fa-file-invoice pcard__icon"></i>
+        <span class="pcard__badge">Odoo · Fiscalité</span>
+      </div>
+      <div class="pcard__body">
+        <span class="pcard__year"><i class="far fa-calendar-alt"></i> 2026</span>
+        <h3>Jatili — Facturation électronique certifiée</h3>
+        <p>Module Odoo 16 qui certifie les factures auprès du boîtier fiscal (MCF), selon les spécifications de la DGI du Burkina Faso.</p>
+        <div class="pcard__tags"><span>Odoo 16</span><span>Python</span><span>Port série</span><span>API HTTP</span><span>Service Windows</span></div>
+        <a href="odoo_jatili.html" class="pcard__link">Découvrir le projet <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+    <article class="pcard pcard--odoo reveal" data-cat="odoo">
+      <div class="pcard__cover">
+        <span class="pcard__num">02</span>
+        <i class="fas fa-school pcard__icon"></i>
+        <span class="pcard__badge">Odoo · Éducation</span>
+      </div>
+      <div class="pcard__body">
+        <span class="pcard__year"><i class="far fa-calendar-alt"></i> 2026</span>
+        <h3>Gestion scolaire sur Odoo 16</h3>
+        <p>Application complète pour un établissement : élèves, paiements, notes, présences, paie et portail parents.</p>
+        <div class="pcard__tags"><span>Odoo 16</span><span>Python</span><span>QWeb</span><span>Portail web</span><span>PostgreSQL</span></div>
+        <a href="odoo_gestion_scolaire.html" class="pcard__link">Découvrir le projet <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+    <article class="pcard pcard--odoo reveal" data-cat="odoo">
+      <div class="pcard__cover">
+        <span class="pcard__num">03</span>
+        <i class="fas fa-certificate pcard__icon"></i>
+        <span class="pcard__badge">Odoo · Projet encadré</span>
+      </div>
+      <div class="pcard__body">
+        <span class="pcard__year"><i class="far fa-calendar-alt"></i> 2026</span>
+        <h3>Attestations et certificats RH</h3>
+        <p>Module Odoo 16 développé par des stagiaires que j'ai encadrés : attestations et certificats de stage et de travail, avec circuit de validation.</p>
+        <div class="pcard__tags"><span>Odoo 16</span><span>Python</span><span>QWeb</span><span>PDF</span><span>RH</span></div>
+        <a href="odoo_attestations.html" class="pcard__link">Découvrir le projet <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+    <article class="pcard pcard--odoo reveal" data-cat="odoo">
+      <div class="pcard__cover">
+        <span class="pcard__num">04</span>
+        <i class="fas fa-print pcard__icon"></i>
+        <span class="pcard__badge">Odoo · Ventes &amp; Achats</span>
+      </div>
+      <div class="pcard__body">
+        <span class="pcard__year"><i class="far fa-calendar-alt"></i> 2025 – 2026</span>
+        <h3>Documents commerciaux sur mesure</h3>
+        <p>Une série de modules Odoo 16 pour les devis, proformas, factures, bons de commande et bons de livraison.</p>
+        <div class="pcard__tags"><span>Odoo 16</span><span>QWeb</span><span>Python</span><span>XML</span><span>Comptabilité</span></div>
+        <a href="odoo_documents_commerciaux.html" class="pcard__link">Découvrir le projet <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </article>
+    <article data-preview="karengoalerte" data-live="https://karengoalerte.netlify.app/" data-tall class="pcard has-preview pcard--data reveal" data-cat="data">
+      <div class="pcard__cover">
+        <span class="pcard__num">05</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen is-tall"><img src="assets/images/previews/karengoalerte-full.webp" alt="Aperçu de KarengoAlerte — Alerte au décrochage scolaire" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/karengoalerte-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -343,7 +400,7 @@
     </article>
     <article data-preview="fasodevis" data-live="https://fasodevis.vercel.app/" class="pcard has-preview pcard--perso reveal" data-cat="perso">
       <div class="pcard__cover">
-        <span class="pcard__num">02</span>
+        <span class="pcard__num">06</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen"><img src="assets/images/previews/fasodevis-desktop.webp" alt="Aperçu de FasoDevis — Devis et factures pour artisans" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/fasodevis-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -361,7 +418,7 @@
     </article>
     <article data-preview="simpo" data-live="https://www.simposervices.net/" class="pcard has-preview pcard--freelance reveal" data-cat="freelance">
       <div class="pcard__cover">
-        <span class="pcard__num">03</span>
+        <span class="pcard__num">07</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen"><img src="assets/images/previews/simpo-desktop.webp" alt="Aperçu de SIMPO Services International" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/simpo-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -379,7 +436,7 @@
     </article>
     <article data-preview="apollonpay" data-live="https://project-wexlx.vercel.app/" class="pcard has-preview pcard--freelance reveal" data-cat="freelance">
       <div class="pcard__cover">
-        <span class="pcard__num">04</span>
+        <span class="pcard__num">08</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen"><img src="assets/images/previews/apollonpay-desktop.webp" alt="Aperçu de ApollonPay — Dépôts et retraits" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/apollonpay-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -397,7 +454,7 @@
     </article>
     <article data-preview="challenge_ic" data-live="https://challengebf.com/" data-tall class="pcard has-preview pcard--freelance reveal" data-cat="freelance">
       <div class="pcard__cover">
-        <span class="pcard__num">05</span>
+        <span class="pcard__num">09</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen is-tall"><img src="assets/images/previews/challenge_ic-full.webp" alt="Aperçu de Challenge Ingénieurs Conseils" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/challenge_ic-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -415,7 +472,7 @@
     </article>
     <article data-preview="citecom" data-live="https://www.agencecitecom.com/" data-tall class="pcard has-preview pcard--freelance reveal" data-cat="freelance">
       <div class="pcard__cover">
-        <span class="pcard__num">06</span>
+        <span class="pcard__num">10</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen is-tall"><img src="assets/images/previews/citecom-full.webp" alt="Aperçu de Citécom — Communication citoyenne" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/citecom-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -433,7 +490,7 @@
     </article>
     <article data-preview="apollonplusafrik" data-live="https://apollonplusafrik.net/" data-tall class="pcard has-preview pcard--freelance reveal" data-cat="freelance">
       <div class="pcard__cover">
-        <span class="pcard__num">07</span>
+        <span class="pcard__num">11</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen is-tall"><img src="assets/images/previews/apollonplusafrik-full.webp" alt="Aperçu de ApollonPlusAfrik — Actualité sportive" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/apollonplusafrik-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -451,7 +508,7 @@
     </article>
     <article data-preview="analyse_sentiment" data-live="https://analyse-sentiments.vercel.app/" class="pcard has-preview pcard--data reveal" data-cat="data">
       <div class="pcard__cover">
-        <span class="pcard__num">08</span>
+        <span class="pcard__num">12</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen"><img src="assets/images/previews/analyse_sentiment-desktop.webp" alt="Aperçu de FEEBA — Analyse de sentiments" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/analyse_sentiment-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -469,7 +526,7 @@
     </article>
     <article data-preview="locabien" data-live="https://locabien.onrender.com/" class="pcard has-preview pcard--perso reveal" data-cat="perso">
       <div class="pcard__cover">
-        <span class="pcard__num">09</span>
+        <span class="pcard__num">13</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen"><img src="assets/images/previews/locabien-desktop.webp" alt="Aperçu de LocaBien — Location immobilière" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/locabien-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -487,7 +544,7 @@
     </article>
     <article data-preview="chatbot_sante" data-live="https://chatbot-sante-marternel.onrender.com/" data-tall class="pcard has-preview pcard--perso reveal" data-cat="perso data">
       <div class="pcard__cover">
-        <span class="pcard__num">10</span>
+        <span class="pcard__num">14</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen is-tall"><img src="assets/images/previews/chatbot_sante-full.webp" alt="Aperçu de Chatbot Santé Maternelle et Infantile" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/chatbot_sante-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -505,7 +562,7 @@
     </article>
     <article class="pcard pcard--data reveal" data-cat="data">
       <div class="pcard__cover">
-        <span class="pcard__num">11</span>
+        <span class="pcard__num">15</span>
         <i class="fas fa-database pcard__icon"></i>
         <span class="pcard__badge">Data Engineering</span>
       </div>
@@ -519,7 +576,7 @@
     </article>
     <article class="pcard pcard--data reveal" data-cat="data">
       <div class="pcard__cover">
-        <span class="pcard__num">12</span>
+        <span class="pcard__num">16</span>
         <i class="fas fa-chart-line pcard__icon"></i>
         <span class="pcard__badge">Data Science</span>
       </div>
@@ -533,7 +590,7 @@
     </article>
     <article data-preview="carte_visite" data-live="https://projet-carte-de-visite.onrender.com/" class="pcard has-preview pcard--freelance reveal" data-cat="freelance">
       <div class="pcard__cover">
-        <span class="pcard__num">13</span>
+        <span class="pcard__num">17</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen"><img src="assets/images/previews/carte_visite-desktop.webp" alt="Aperçu de Générateur de carte de visite numérique" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/carte_visite-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -551,7 +608,7 @@
     </article>
     <article data-preview="chatbot_apollon" data-live="https://waaazz.github.io/chatbot-paris-sportifs/" class="pcard has-preview pcard--freelance reveal" data-cat="freelance">
       <div class="pcard__cover">
-        <span class="pcard__num">14</span>
+        <span class="pcard__num">18</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen"><img src="assets/images/previews/chatbot_apollon-desktop.webp" alt="Aperçu de Apollon+ — Chatbot paris sportifs" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/chatbot_apollon-mobile.webp" alt="" loading="lazy" draggable="false"></div>
@@ -569,7 +626,7 @@
     </article>
     <article data-preview="tbi_consulting" data-live="https://tbiconsulting.org/" data-tall class="pcard has-preview pcard--freelance reveal" data-cat="freelance">
       <div class="pcard__cover">
-        <span class="pcard__num">15</span>
+        <span class="pcard__num">19</span>
         <div class="mock">
           <div class="mock-laptop"><div class="mock-laptop__screen is-tall"><img src="assets/images/previews/tbi_consulting-full.webp" alt="Aperçu de TBI Consulting — Site vitrine" loading="lazy" draggable="false"></div><div class="mock-laptop__base"></div></div>
           <div class="mock-phone"><img src="assets/images/previews/tbi_consulting-mobile.webp" alt="" loading="lazy" draggable="false"></div>
